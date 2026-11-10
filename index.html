@@ -1,0 +1,444 @@
+<!doctype html>
+<!--
+  Copyright 2026 Google LLC
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One 4RROW, Every Target: Unified 4D Reconstruction and Recognition</title>
+<meta name="description" content="4RROW is the first feedforward model to jointly perform 4D reconstruction, point tracking, and recognition from a single input video of arbitrary length.">
+<meta name="theme-color" content="#fafaf8">
+<!-- Social previews: make og:image an absolute URL once the page URL is known. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="One 4RROW, Every Target: Unified 4D Reconstruction and Recognition">
+<meta property="og:description" content="A single feedforward model for unified 4D reconstruction and recognition from a dynamic monocular video.">
+<meta property="og:image" content="media/social_preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@100..900&display=swap">
+<link rel="preload" href="data/scenes.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="styles.css?v=5">
+<script type="module" src="scripts/main.js?v=3"></script>
+</head>
+<body>
+<svg class="icon-sprite" aria-hidden="true" focusable="false">
+  <symbol id="icon-play" viewBox="0 0 16 16"><path d="M4.5 2.75v10.5L13 8z" fill="currentColor"/></symbol>
+  <symbol id="icon-pause" viewBox="0 0 16 16"><path d="M4 2.75h2.75v10.5H4zm5.25 0H12v10.5H9.25z" fill="currentColor"/></symbol>
+  <symbol id="icon-paper" viewBox="0 0 16 16"><path d="M3.75 1.75h5.5l3 3v9.5h-8.5zm5.5 0v3h3M6 8.25h4.25M6 10.75h4.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-archive" viewBox="0 0 16 16"><path d="M2 3h12v3H2zm1 3v7.25h10V6M6.25 8.75h3.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-code" viewBox="0 0 16 16"><path d="M5.5 4 2 8l3.5 4m5-8L14 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-layers" viewBox="0 0 16 16"><path d="M8 2 1.75 5.25 8 8.5l6.25-3.25zM1.75 8.25 8 11.5l6.25-3.25M1.75 11.25 8 14.5l6.25-3.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-braces" viewBox="0 0 16 16"><path d="M6 2.25c-1.25 0-2 .6-2 1.9v1.6c0 1.1-.6 1.9-1.75 2.25C3.4 8.35 4 9.15 4 10.25v1.6c0 1.3.75 1.9 2 1.9m4-11.5c1.25 0 2 .6 2 1.9v1.6c0 1.1.6 1.9 1.75 2.25-1.15.35-1.75 1.15-1.75 2.25v1.6c0 1.3-.75 1.9-2 1.9" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></symbol>
+  <symbol id="icon-copy" viewBox="0 0 16 16"><path d="M5.5 5.5h7.25v8.25H5.5z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M3.25 10.5V2.25h7.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-check" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="nav-sentinel" data-nav-sentinel aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-nav>
+  <div class="nav-inner">
+    <a class="nav-mark" href="#top"><img src="media/favicon.svg" alt="" width="22" height="22"><span>4RROW</span></a>
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="#method">4RROW Method</a></li>
+        <li><a href="#results">Qualitative Results</a></li>
+        <li><a href="#benchmarks">Quantitative Results</a></li>
+        <li><a href="#citation">BibTeX</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<noscript><p class="noscript-note">The interactive 3D demos on this page need JavaScript.</p></noscript>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="page-title">
+  <div class="hero-header">
+    <img class="hero-logo" src="media/logo_animated.svg" alt="4RROW" width="351" height="63">
+    <h1 class="hero-title" id="page-title">One 4RROW, Every Target: <span class="hero-subtitle">Unified 4D Reconstruction and Recognition</span></h1>
+    <p class="hero-acronym"><b>4</b>D <b>R</b>econstruction and <b>R</b>ecognition of <b>O</b>bjects in <b>V</b>ariable-length <b>V</b>ideos</p>
+    <!-- ===== AUTHORS AND LINKS (see README.md) ===== -->
+    <div class="hero-meta">
+      <p class="hero-authors">
+        <a href="https://research.google/people/jasper-uijlings/" target="_blank" rel="noopener noreferrer">Jasper R. R. Uijlings</a><sup>1</sup><sup class="equal-mark">†</sup>,
+        <a href="https://openreview.net/profile?id=~Stefano_Pellegrini1" target="_blank" rel="noopener noreferrer">Stefano Pellegrini</a><sup>1</sup><sup class="equal-mark">†</sup>,
+        <a href="https://openreview.net/profile?id=~Anthony_Sherbondy2" target="_blank" rel="noopener noreferrer">Anthony Sherbondy</a><sup>1</sup><sup class="equal-mark">†</sup>,
+        <a href="https://victorbbt.github.io/" target="_blank" rel="noopener noreferrer">Victor Barberteguy</a><sup>1,2</sup>,
+        <a href="https://16lemoing.github.io/" target="_blank" rel="noopener noreferrer">Guillaume Le Moing</a><sup>1</sup>,
+        <a href="https://kochsebastian.com/" target="_blank" rel="noopener noreferrer">Sebastian Koch</a><sup>1</sup>,
+        <a href="https://thoth.inrialpes.fr/~schmid/" target="_blank" rel="noopener noreferrer">Cordelia Schmid</a><sup>1</sup>,
+        <a href="https://msajjadi.com/" target="_blank" rel="noopener noreferrer">Mehdi S. M. Sajjadi</a><sup>1</sup>
+      </p>
+      <p class="hero-equal"><span class="equal-mark">†</span> Equal contribution</p>
+      <p class="hero-affiliations"><span class="hero-affiliation"><sup>1</sup>Google</span><span class="hero-affiliation"><sup>2</sup>École Nationale des Ponts et Chaussées</span></p>
+    </div>
+    <ul class="link-buttons">
+      <li><a class="button" role="link" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#icon-archive"/></svg>arXiv<span class="button-note">coming soon</span></a></li>
+      <li class="button-split">
+        <a class="button button-split-main" href="#citation"><svg class="icon" aria-hidden="true"><use href="#icon-braces"/></svg>BibTeX</a>
+        <button type="button" class="button button-split-copy" data-copy-target="#bibtex" aria-label="Copy BibTeX" title="Copy BibTeX"><svg class="icon icon-copy" aria-hidden="true"><use href="#icon-copy"/></svg><svg class="icon icon-check" aria-hidden="true"><use href="#icon-check"/></svg></button>
+      </li>
+    </ul>
+    <!-- ===== END AUTHORS AND LINKS ===== -->
+  </div>
+
+  <div class="stage" data-demo="hero" data-scene="orchid">
+    <div class="stage-view panel">
+      <canvas class="stage-canvas" tabindex="0" aria-label="Interactive 3D reconstruction of the orchid video, shown twice: each frame's own point map, and every frame's points frozen in time. Drag or use the arrow keys to orbit both; double-click or press 0 to reset."></canvas>
+      <img class="stage-poster" src="media/figures/hero_poster_orchid.webp" alt="" width="958" height="478" fetchpriority="high">
+      <div class="view-toolbar stage-toolbar-per-frame">
+        <span class="stage-label">Per frame</span>
+      </div>
+      <div class="view-toolbar stage-toolbar-frozen">
+        <span class="stage-label">Frozen in time</span>
+        <span class="counter" data-role="aggregated-count">frames aggregated 48 / 48</span>
+      </div>
+      <p class="view-hint"><span class="hint-pointer">Drag to orbit · double-click to reset</span><span class="hint-touch">Swipe sideways to orbit</span></p>
+      <div class="load-line" data-role="load-line" hidden><span></span></div>
+    </div>
+    <figure class="stage-input panel">
+      <video data-role="input-video" src="https://storage.googleapis.com/arrow-assets/media/scenes/orchid/masks.mp4" poster="https://storage.googleapis.com/arrow-assets/media/scenes/orchid/masks_poster.webp" width="384" height="384" muted playsinline preload="auto" aria-label="Input video of a man holding an orchid, with the predicted instance mask"></video>
+      <figcaption>Input video + predicted mask</figcaption>
+    </figure>
+    <div class="playback">
+      <button type="button" class="play-button" data-role="play" aria-label="Play"><svg class="icon icon-play" aria-hidden="true"><use href="#icon-play"/></svg><svg class="icon icon-pause" aria-hidden="true"><use href="#icon-pause"/></svg></button>
+      <input type="range" class="scrubber" data-role="scrubber" min="0" max="47" step="1" value="47" aria-label="Hero video frame">
+      <span class="frame-label" data-role="frame-label">frame 48 / 48</span>
+    </div>
+  </div>
+  <p class="figure-caption"><b>Figure 1.</b> 4RROW isolates and reconstructs a full dynamic subject in 4D from monocular video, despite the person not being fully visible in any given frame.</p>
+</section>
+
+<section class="section" id="method" aria-labelledby="method-title">
+  <div class="text-column reveal">
+    <h2 id="method-title">4RROW method</h2>
+  </div>
+  <div class="walkthrough reveal" data-walkthrough>
+    <figure class="walkthrough-figure-wrap">
+      <div class="walkthrough-scroll">
+        <div class="walkthrough-figure">
+          <img src="media/figures/architecture_1200.webp" srcset="media/figures/architecture_1200.webp 1200w, media/figures/architecture_2400.webp 2400w" sizes="(min-width: 1248px) 1200px, calc(100vw - 32px)" width="1200" height="447" alt="Architecture of 4RROW: frame-patch tokenizer, TimeDINO encoder with per-frame, interleaved and global attention, EoMT object queries, and a pointwise decoder with per-task heads and class projection." loading="lazy" decoding="async">
+          <div class="walkthrough-highlight" aria-hidden="true"></div>
+        </div>
+      </div>
+      <figcaption class="figure-caption"><b>Figure 2.</b> Overview of 4RROW: given a dynamic video of any length we jointly perform 4D reconstruction, point tracking, and recognition.</figcaption>
+    </figure>
+    <div class="walkthrough-panel">
+      <div class="walkthrough-steps" aria-label="Architecture steps">
+        <button type="button" class="walkthrough-step" id="method-tab-0"><span class="step-number">0</span>Overview</button>
+        <button type="button" class="walkthrough-step" id="method-tab-1"><span class="step-number">1</span>Frame-patch tokenizer</button>
+        <button type="button" class="walkthrough-step" id="method-tab-2"><span class="step-number">2</span>TimeDINO encoder</button>
+        <button type="button" class="walkthrough-step" id="method-tab-3"><span class="step-number">3</span>Instance queries (EoMT-style)</button>
+        <button type="button" class="walkthrough-step" id="method-tab-4"><span class="step-number">4</span>Point-wise decoder</button>
+        <button type="button" class="walkthrough-step" id="method-tab-5"><span class="step-number">5</span>Segmentation</button>
+      </div>
+      <div class="walkthrough-bodies">
+        <section class="walkthrough-body" id="method-step-0" data-box="0 0 1 1">
+          <h3><span class="step-number">0</span>Overview</h3>
+          <p>We introduce 4RROW, a single feedforward model which jointly performs 4D reconstruction, point tracking, and recognition from a single input video of arbitrary length. This enables extraction of semantic 4D instances of dynamic objects.</p>
+        </section>
+        <section class="walkthrough-body" id="method-step-1" data-box="0.112 0.14 0.172 0.75">
+          <h3><span class="step-number">1</span>Frame-patch tokenizer</h3>
+          <p>Each frame's N patch tokens get N<sub>prefix</sub> = 7 prefix tokens: camera metadata, two learned tokens for scale and focal length, and DINOv3's four registers.</p>
+          <div class="equation"><math display="block"><msub><mi>Z</mi><mi>t</mi></msub><mo>=</mo><mo>[</mo><msubsup><mi>Z</mi><mi>t</mi><mtext>meta</mtext></msubsup><mo>,</mo><msubsup><mi>Z</mi><mi>t</mi><mtext>extra</mtext></msubsup><mo>,</mo><msubsup><mi>Z</mi><mi>t</mi><mtext>reg</mtext></msubsup><mo>,</mo><msubsup><mi>Z</mi><mi>t</mi><mtext>patch</mtext></msubsup><mo>]</mo><mo>∈</mo><msup><mi>ℝ</mi><mrow><mo>(</mo><msub><mi>N</mi><mtext>prefix</mtext></msub><mo>+</mo><mi>N</mi><mo>)</mo><mo>×</mo><mi>D</mi></mrow></msup></math><span class="equation-number">(1)</span></div>
+        </section>
+        <section class="walkthrough-body" id="method-step-2" data-box="0.238 0 0.433 0.765">
+          <h3><span class="step-number">2</span>TimeDINO encoder</h3>
+          <p>We upgrade the image-pretrained <a href="https://arxiv.org/abs/2508.10104" target="_blank" rel="noopener noreferrer">DINOv3</a> encoder into a video encoder by using first per-frame attention and then alternating global attention. More importantly, we make it time-aware by using temporal <a href="https://arxiv.org/abs/2104.09864" target="_blank" rel="noopener noreferrer">RoPE</a> in the global attention layers.</p>
+        </section>
+        <section class="walkthrough-body" id="method-step-3" data-box="0.44 0 0.607 0.99">
+          <h3><span class="step-number">3</span>Instance queries (EoMT-style)</h3>
+          <p>We add instance queries before the last 4 layers of the decoder to avoid needing a separate segmentation decoder, following <a href="https://arxiv.org/abs/2503.19108" target="_blank" rel="noopener noreferrer">EoMT</a>. Refined instance queries are used to predict masks and class labels.</p>
+        </section>
+        <section class="walkthrough-body" id="method-step-4" data-box="0.62 0 1 0.765">
+          <h3><span class="step-number">4</span>Point-wise decoder</h3>
+          <p>We anchor point queries to time by using the corresponding mean frame embedding. This generalizes the point queries of <a href="https://d4rt-paper.github.io/" target="_blank" rel="noopener noreferrer">D4RT</a> to work on variable-length videos. Point queries predict geometry such as 3D points, motion, but also instance embeddings which are used to predict segmentation masks.</p>
+        </section>
+        <section class="walkthrough-body" id="method-step-5" data-box="0.62 0.765 1 0.99">
+          <h3><span class="step-number">5</span>Segmentation</h3>
+          <p>Masks are predicted by taking the inner product of refined instance queries and the instance embeddings.</p>
+          <p>Classes are predicted by applying a small MLP on the refined instance queries.</p>
+        </section>
+        <div class="walkthrough-nav">
+          <button type="button" class="button button-small" data-role="previous">Previous</button>
+          <span class="walkthrough-readout" data-role="step-readout">1 / 6</span>
+          <button type="button" class="button button-small" data-role="next">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="results" aria-labelledby="results-title">
+  <div class="text-column reveal">
+    <h2 id="results-title">Qualitative results</h2>
+  </div>
+
+  <article class="result" aria-labelledby="segmentation-title">
+    <div class="text-column reveal">
+      <h3 id="segmentation-title">A Single Model for Both 2D and 3D Segmentation</h3>
+      <p>4RROW extracts both static and dynamic foreground object instances from the background directly in 3D. Switch between the 2D segmentation mask and the interactive 3D segmentation mask on the right.</p>
+    </div>
+    <div class="demo reveal" data-demo="segmentation">
+      <div class="scene-strip" data-role="scene-selector"></div>
+      <div class="demo-grid">
+        <div class="panel video-stack" data-role="video-panel">
+          <video data-role="input-video" width="384" height="384" muted playsinline aria-label="Input video"></video>
+          <video data-role="masks-video" width="384" height="384" muted playsinline aria-label="Predicted 2D instance masks"></video>
+          <div class="segmented panel-toolbar" role="group" aria-label="Video layer">
+            <button type="button" data-layer="input" aria-pressed="false">Input</button>
+            <button type="button" data-layer="masks" aria-pressed="true">2D masks</button>
+          </div>
+        </div>
+        <div class="panel demo-view" data-role="view-panel">
+          <canvas class="demo-canvas" tabindex="0" aria-label="Predicted 3D segmentation. Drag or use the arrow keys to orbit."></canvas>
+          <span class="panel-label">3D segmentation</span>
+          <p class="view-hint"><span class="hint-pointer">Drag to orbit</span><span class="hint-touch">Swipe sideways to orbit</span></p>
+          <div class="load-line" data-role="load-line" hidden><span></span></div>
+        </div>
+      </div>
+      <div class="playback">
+        <button type="button" class="play-button" data-role="play" aria-label="Play"><svg class="icon icon-play" aria-hidden="true"><use href="#icon-play"/></svg><svg class="icon icon-pause" aria-hidden="true"><use href="#icon-pause"/></svg></button>
+        <input type="range" class="scrubber" data-role="scrubber" min="0" max="47" step="1" value="0" aria-label="Segmentation video frame">
+        <span class="frame-label" data-role="frame-label">frame 1 / 48</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="result" aria-labelledby="motion-title">
+    <div class="text-column reveal">
+      <h3 id="motion-title">See How Each Object in the Scene Moves in 3D</h3>
+      <p>Hover over any object or the background in the video, or click a color box above the video, to inspect its corresponding 3D point cloud motion.</p>
+    </div>
+    <div class="demo demo-narrow reveal" data-demo="object-motion">
+      <div class="scene-strip" data-role="scene-selector"></div>
+      <div class="motion-targets">
+        <span class="motion-targets-label" id="motion-targets-label">Inspect</span>
+        <div class="swatches" data-role="swatches" role="group" aria-labelledby="motion-targets-label"></div>
+      </div>
+      <div class="motion-grid">
+        <div class="panel motion-panel" data-role="video-panel">
+          <canvas width="384" height="384" aria-label="Video frame with the predicted instance masks. Hover over or tap an object or the background to inspect it."></canvas>
+          <p class="panel-status" data-role="loading">Loading frames…</p>
+        </div>
+        <div class="panel motion-panel" data-role="points-panel">
+          <canvas width="560" height="560" role="img" aria-label="Pre-rendered 3D point map and point tracks of the inspected object or background"></canvas>
+          <p class="motion-prompt" data-role="prompt" hidden>Hover an object in the video, or pick a color box.</p>
+          <span class="panel-label">3D points and tracks</span>
+        </div>
+      </div>
+      <div class="playback">
+        <button type="button" class="play-button" data-role="play" aria-label="Play"><svg class="icon icon-play" aria-hidden="true"><use href="#icon-play"/></svg><svg class="icon icon-pause" aria-hidden="true"><use href="#icon-pause"/></svg></button>
+        <input type="range" class="scrubber" data-role="scrubber" min="0" max="47" step="1" value="0" aria-label="Object motion frame">
+        <span class="frame-label" data-role="frame-label">frame 1 / 48</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="result" aria-labelledby="frozen-title">
+    <div class="text-column reveal">
+      <h3 id="frozen-title">Multiview Reconstruction of Dynamic Object Frozen in Time</h3>
+      <p>By tracking foreground object pixels across multiple views from frames 1 … T into the middle frame of the clip, 4RROW performs multiview 3D reconstruction of the dynamic object frozen in time. Switch between the single-frame Per-View Point Map and the aggregated multiview Frozen Map on the right.</p>
+    </div>
+    <div class="demo reveal" data-demo="frozen-time" data-default-scene="swing">
+      <div class="scene-strip" data-role="scene-selector"></div>
+      <div class="demo-grid">
+        <figure class="panel video-panel" data-role="video-panel">
+          <video width="384" height="384" muted playsinline aria-label="Input video with the predicted instance mask"></video>
+          <figcaption class="panel-label">Input + 2D mask</figcaption>
+        </figure>
+        <div class="panel demo-view" data-role="view-panel">
+          <canvas class="demo-canvas" tabindex="0" aria-label="3D reconstruction of the masked object. Drag or use the arrow keys to orbit."></canvas>
+          <div class="view-toolbar">
+            <div class="segmented" role="group" aria-label="3D view">
+              <button type="button" data-mode="frozen" aria-pressed="true">Frozen in time</button>
+              <button type="button" data-mode="per_frame" aria-pressed="false">Per frame</button>
+            </div>
+            <span class="counter" data-role="aggregated-count">frames aggregated 0 / 48</span>
+          </div>
+          <p class="view-hint"><span class="hint-pointer">Drag to orbit</span><span class="hint-touch">Swipe sideways to orbit</span></p>
+          <div class="load-line" data-role="load-line" hidden><span></span></div>
+        </div>
+      </div>
+      <div class="demo-controls">
+        <div class="playback">
+          <button type="button" class="play-button" data-role="play" aria-label="Play"><svg class="icon icon-play" aria-hidden="true"><use href="#icon-play"/></svg><svg class="icon icon-pause" aria-hidden="true"><use href="#icon-pause"/></svg></button>
+          <input type="range" class="scrubber" data-role="scrubber" min="0" max="47" step="1" value="0" aria-label="Frozen-in-time video frame">
+          <span class="frame-label" data-role="frame-label">frame 1 / 48</span>
+        </div>
+        <div class="accumulation">
+          <label for="accumulation-step">Accumulation step</label>
+          <input type="range" id="accumulation-step" data-role="accumulation" min="0" max="47" step="1" value="1">
+          <span class="accumulation-value" data-role="accumulation-label" aria-hidden="true">every frame</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="result" id="why-objects" aria-labelledby="why-objects-title">
+    <div class="text-column reveal">
+      <h3 id="why-objects-title">Comparison with D4RT</h3>
+      <p>Because <a href="https://d4rt-paper.github.io/" target="_blank" rel="noopener noreferrer">D4RT</a> lacks an explicit notion of objects and may only extract foreground regions post hoc by thresholding point motion, it includes noisy background points, merges co-moving objects into a single cluster, and misses static parts of partially moving objects. By operating at the object level rather than tracking motion alone, 4RROW produces clean, instance-aware 2D and 3D segmentation masks across both moving and static parts.</p>
+    </div>
+    <div class="demo reveal" data-demo="d4rt-comparison">
+      <div class="scene-strip" data-role="scene-selector"></div>
+      <div class="comparison-grid">
+        <figure class="panel video-panel" data-role="d4rt-panel">
+          <video data-role="d4rt-video" width="384" height="384" muted playsinline aria-label="D4RT segmentation, obtained by thresholding point motion"></video>
+          <figcaption class="panel-label label-baseline">D4RT · segments by motion</figcaption>
+        </figure>
+        <figure class="panel video-panel" data-role="ours-panel">
+          <video data-role="ours-video" width="384" height="384" muted playsinline aria-label="4RROW instance segmentation"></video>
+          <figcaption class="panel-label label-ours">4RROW · segments instances</figcaption>
+        </figure>
+        <div class="panel comparison-view" data-role="view-panel">
+          <canvas class="demo-canvas" tabindex="0" aria-label="Frozen-in-time reconstructions of the segmented objects, D4RT on top and 4RROW below. Drag or use the arrow keys to orbit both."></canvas>
+          <span class="panel-label label-baseline">D4RT</span>
+          <span class="panel-label viewport-label-lower label-ours">4RROW</span>
+          <p class="view-hint"><span class="hint-pointer">Drag to orbit</span><span class="hint-touch">Swipe sideways to orbit</span></p>
+          <div class="load-line" data-role="load-line" hidden><span></span></div>
+        </div>
+      </div>
+      <div class="playback">
+        <button type="button" class="play-button" data-role="play" aria-label="Play"><svg class="icon icon-play" aria-hidden="true"><use href="#icon-play"/></svg><svg class="icon icon-pause" aria-hidden="true"><use href="#icon-pause"/></svg></button>
+        <input type="range" class="scrubber" data-role="scrubber" min="0" max="47" step="1" value="0" aria-label="Comparison video frame">
+        <span class="frame-label" data-role="frame-label">frame 1 / 48</span>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="benchmarks" aria-labelledby="benchmarks-title" data-benchmarks>
+  <div class="text-column reveal">
+    <h2 id="benchmarks-title">Quantitative Results</h2>
+  </div>
+
+  <div class="benchmark reveal">
+    <h3>Video instance segmentation (AP ↑)</h3>
+    <p>4RROW was trained in the open-vocabulary setting as defined in <a href="https://arxiv.org/abs/2312.13305" target="_blank" rel="noopener noreferrer">DVIS++</a>.</p>
+    <ul class="chart-legend">
+      <li data-kind="ours">4RROW (open-vocabulary)</li>
+      <li data-kind="baseline">open-vocabulary 2D model</li>
+      <li data-kind="closed">closed-vocabulary 2D model</li>
+    </ul>
+    <div class="chart" data-chart data-table="#table-video" data-keys="ytvis19,ytvis21,ovis"></div>
+    <p class="note">As shown above, 4RROW outperforms the state-of-the-art in the open-vocabulary setting despite being a simpler model which also predicts geometry.</p>
+    <p class="note">On geometry 4RROW is competitive with the state-of-the-art despite having additional segmentation capabilities (See Table 1).</p>
+    <details class="table-details">
+      <summary>Table 1 · Video depth, point cloud and video instance segmentation</summary>
+      <div class="table-scroll">
+        <table id="table-video">
+          <caption>Video Depth, Point Cloud, and Video Instance Segmentation. 4RROW achieves strong results on video depth estimation and point cloud reconstruction, while outperforming open-vocabulary methods on VIS and remaining competitive with specialized 2D closed-vocabulary systems. † Uses MinVis for association.</caption>
+          <thead>
+            <tr><th rowspan="2" scope="col">Method</th><th colspan="3" scope="colgroup">Video Instance Seg. (AP ↑)</th><th colspan="2" scope="colgroup">Video Depth (AbsRel ↓)</th><th colspan="2" scope="colgroup">Point Cloud (L1 ↓)</th></tr>
+            <tr><th scope="col" data-key="ytvis19">YTVIS’19</th><th scope="col" data-key="ytvis21">YTVIS’21</th><th scope="col" data-key="ovis">OVIS</th><th scope="col" data-key="depth-sintel">Sintel</th><th scope="col" data-key="depth-scannet">ScanNet</th><th scope="col" data-key="points-sintel">Sintel</th><th scope="col" data-key="points-scannet">ScanNet</th></tr>
+          </thead>
+          <tbody>
+            <tr class="table-group"><th colspan="8" scope="colgroup">3D Reconstruction</th></tr>
+            <tr data-kind="baseline" data-label="MegaSaM"><th scope="row">MegaSaM</th><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="ovis">–</td><td data-key="depth-sintel">0.342</td><td data-key="depth-scannet">0.050</td><td data-key="points-sintel">1.531</td><td data-key="points-scannet">0.072</td></tr>
+            <tr data-kind="baseline" data-label="VGGT"><th scope="row">VGGT</th><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="ovis">–</td><td data-key="depth-sintel">0.318</td><td data-key="depth-scannet">0.044</td><td data-key="points-sintel">1.582</td><td data-key="points-scannet">0.063</td></tr>
+            <tr data-kind="baseline" data-label="MapAnything"><th scope="row">MapAnything</th><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="ovis">–</td><td data-key="depth-sintel">0.397</td><td data-key="depth-scannet">0.043</td><td data-key="points-sintel">1.718</td><td data-key="points-scannet">0.064</td></tr>
+            <tr data-kind="baseline" data-label="SpatialTrackerV2"><th scope="row">SpatialTrackerV2</th><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="ovis">–</td><td data-key="depth-sintel">0.209</td><td data-key="depth-scannet">0.027</td><td data-key="points-sintel">1.375</td><td data-key="points-scannet">0.036</td></tr>
+            <tr data-kind="baseline" data-label="π3"><th scope="row">π3</th><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="ovis">–</td><td data-key="depth-sintel">0.241</td><td data-key="depth-scannet">0.021</td><td data-key="points-sintel">1.139</td><td data-key="points-scannet">0.030</td></tr>
+            <tr data-kind="baseline" data-label="D4RT"><th scope="row">D4RT</th><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="ovis">–</td><td data-key="depth-sintel">0.171</td><td data-key="depth-scannet">0.020</td><td data-key="points-sintel">0.768</td><td data-key="points-scannet">0.028</td></tr>
+            <tr class="table-group"><th colspan="8" scope="colgroup">2D Video Instance Segmentation (Closed-Vocab)</th></tr>
+            <tr data-kind="closed" data-label="DVIS++ (closed vocab)"><th scope="row"><a href="https://arxiv.org/abs/2312.13305" target="_blank" rel="noopener noreferrer">DVIS++</a></th><td data-key="ytvis19">68.3</td><td data-key="ytvis21">63.9</td><td data-key="ovis">53.4</td><td data-key="depth-sintel">–</td><td data-key="depth-scannet">–</td><td data-key="points-sintel">–</td><td data-key="points-scannet">–</td></tr>
+            <tr data-kind="closed" data-label="LOMM (closed vocab)"><th scope="row"><a href="https://arxiv.org/abs/2507.19754" target="_blank" rel="noopener noreferrer">LOMM</a></th><td data-key="ytvis19">70.1</td><td data-key="ytvis21">66.2</td><td data-key="ovis">51.7</td><td data-key="depth-sintel">–</td><td data-key="depth-scannet">–</td><td data-key="points-sintel">–</td><td data-key="points-scannet">–</td></tr>
+            <tr class="table-group"><th colspan="8" scope="colgroup">2D Video Instance Segmentation (Open-Vocab)</th></tr>
+            <tr data-kind="baseline" data-label="FC-CLIP† (open vocab)"><th scope="row"><a href="https://arxiv.org/abs/2308.02487" target="_blank" rel="noopener noreferrer">FC-CLIP</a>†</th><td data-key="ytvis19">57.3</td><td data-key="ytvis21">52.8</td><td data-key="ovis">31.5</td><td data-key="depth-sintel">–</td><td data-key="depth-scannet">–</td><td data-key="points-sintel">–</td><td data-key="points-scannet">–</td></tr>
+            <tr data-kind="baseline" data-label="DVIS++ (open vocab)"><th scope="row"><a href="https://arxiv.org/abs/2312.13305" target="_blank" rel="noopener noreferrer">DVIS++</a></th><td data-key="ytvis19">61.1</td><td data-key="ytvis21">56.7</td><td data-key="ovis">40.6</td><td data-key="depth-sintel">–</td><td data-key="depth-scannet">–</td><td data-key="points-sintel">–</td><td data-key="points-scannet">–</td></tr>
+            <tr class="table-group"><th colspan="8" scope="colgroup">Unified Video Instance Segmentation (Open-Vocab) + 3D Reconstruction</th></tr>
+            <tr data-kind="ours" data-label="4RROW (open vocab)"><th scope="row">4RROW (Ours)</th><td data-key="ytvis19">69.0</td><td data-key="ytvis21">62.1</td><td data-key="ovis">52.3</td><td data-key="depth-sintel">0.251</td><td data-key="depth-scannet">0.025</td><td data-key="points-sintel">0.897</td><td data-key="points-scannet">0.032</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+
+  <div class="benchmark reveal">
+    <h3>Combined reconstruction and recognition: ScanNet++ (3D mIoU ↑)</h3>
+    <p>3D mIoU (from <a href="https://arxiv.org/abs/2510.22706" target="_blank" rel="noopener noreferrer">IGGT</a>): a 10 cm voxel is correct only if occupancy and class are both right.</p>
+    <div class="chart" data-chart data-table="#table-scannet" data-keys="validation-3d,iggt-3d"></div>
+    <p class="note">Full validation set: 25.8 vs 20.6 for <a href="https://victorbbt.github.io/Pano3D/" target="_blank" rel="noopener noreferrer">Pano3D</a>. Oracle semantics 44.9 vs 26.9 (better geometry); oracle geometry 46.9 vs 49.2 and 2D mIoU 51.0 vs 54.9 (Pano3D better on semantics). On IGGT's 9 scenes Pano3D leads on average (29.5 vs 25.9): 4RROW wins 7, but fails on two with only 6–9 widely spaced frames.</p>
+    <details class="table-details">
+      <summary>Table 2 · Combined reconstruction and recognition on ScanNet++</summary>
+      <div class="table-scroll">
+        <table id="table-scannet">
+          <caption>Combined Reconstruction and Recognition on static ScanNet++ scenes. 4RROW achieves especially strong performances for 3D mIoU on both the validation and IGGT evaluation split which measures the joint prediction of geometry and semantics.</caption>
+          <thead>
+            <tr><th rowspan="2" scope="col">Method</th><th colspan="2" scope="colgroup">Validation, 48 frames</th><th colspan="2" scope="colgroup">9 train scenes (IGGT)</th></tr>
+            <tr><th scope="col" data-key="validation-3d" data-chart-label="ScanNet++ validation (full)">3D mIoU, full</th><th scope="col" data-key="validation-2d">2D mIoU</th><th scope="col" data-key="iggt-3d" data-chart-label="9 IGGT train scenes">3D mIoU</th><th scope="col" data-key="iggt-2d">2D mIoU</th></tr>
+          </thead>
+          <tbody>
+            <tr data-kind="baseline" data-label="LSM"><th scope="row"><a href="https://arxiv.org/abs/2410.18956" target="_blank" rel="noopener noreferrer">LSM</a> (multi-view)</th><td data-key="validation-3d">–</td><td data-key="validation-2d">–</td><td data-key="iggt-3d">15.2</td><td data-key="iggt-2d">17.9</td></tr>
+            <tr data-kind="baseline" data-label="Feature-3DGS"><th scope="row"><a href="https://arxiv.org/abs/2312.03203" target="_blank" rel="noopener noreferrer">Feature-3DGS</a></th><td data-key="validation-3d">–</td><td data-key="validation-2d">–</td><td data-key="iggt-3d">10.6</td><td data-key="iggt-2d">22.5</td></tr>
+            <tr data-kind="baseline" data-label="IGGT"><th scope="row"><a href="https://arxiv.org/abs/2510.22706" target="_blank" rel="noopener noreferrer">IGGT</a></th><td data-key="validation-3d">–</td><td data-key="validation-2d">–</td><td data-key="iggt-3d">20.1</td><td data-key="iggt-2d">31.3</td></tr>
+            <tr data-kind="baseline" data-label="Pano3D"><th scope="row"><a href="https://victorbbt.github.io/Pano3D/" target="_blank" rel="noopener noreferrer">Pano3D</a> (Pi3)</th><td data-key="validation-3d">20.6</td><td data-key="validation-2d">54.9</td><td data-key="iggt-3d">29.5</td><td data-key="iggt-2d">52.5</td></tr>
+            <tr data-kind="ours" data-label="4RROW"><th scope="row">4RROW (Ours)</th><td data-key="validation-3d">25.8</td><td data-key="validation-2d">51.0</td><td data-key="iggt-3d">25.9</td><td data-key="iggt-2d">50.6</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+
+  <div class="benchmark reveal">
+    <h3>Dynamic reconstruction and recognition: Waymo Open (DAP ↑)</h3>
+    <p>Depth-aware AP: a mask pixel counts only if its depth is within 25 % of LiDAR. Evaluated on pedestrian and car using the front camera. <a href="https://victorbbt.github.io/Pano3D/" target="_blank" rel="noopener noreferrer">Pano3D</a> was retrained on Waymo as baseline.</p>
+    <div class="chart" data-chart data-table="#table-waymo" data-keys="dap"></div>
+    <p class="note">4RROW strongly outperforms <a href="https://victorbbt.github.io/Pano3D/" target="_blank" rel="noopener noreferrer">Pano3D</a>. The difference is large because Pano3D was meant for static scenes while 4RROW was made for dynamic scenes.</p>
+    <details class="table-details">
+      <summary>Table 3 · Dynamic reconstruction and recognition on Waymo</summary>
+      <div class="table-scroll">
+        <table id="table-waymo">
+          <caption>Dynamic Reconstruction and Recognition on Waymo sequences. 4RROW strongly outperforms our adapted static baseline Pano3D demonstrating the benefit of combining 4D tracking and instance understanding.</caption>
+          <thead>
+            <tr><th scope="col">Method</th><th scope="col" data-key="dap">DAP</th><th scope="col" data-key="dap50">DAP<sub>50</sub></th><th scope="col" data-key="dap75">DAP<sub>75</sub></th><th scope="col" data-key="daps">DAP<sub>S</sub></th><th scope="col" data-key="dapm">DAP<sub>M</sub></th><th scope="col" data-key="dapl">DAP<sub>L</sub></th><th scope="col" data-key="dar1">DAR<sub>1</sub></th><th scope="col" data-key="dar100" data-chart-label="DAR@100">DAR<sub>100</sub></th></tr>
+          </thead>
+          <tbody>
+            <tr data-kind="baseline" data-label="Pano3D"><th scope="row"><a href="https://victorbbt.github.io/Pano3D/" target="_blank" rel="noopener noreferrer">Pano3D</a></th><td data-key="dap">3.7</td><td data-key="dap50">9.3</td><td data-key="dap75">2.6</td><td data-key="daps">1.2</td><td data-key="dapm">5.8</td><td data-key="dapl">29.3</td><td data-key="dar1">1.6</td><td data-key="dar100">6.5</td></tr>
+            <tr data-kind="ours" data-label="4RROW"><th scope="row">4RROW</th><td data-key="dap">7.3</td><td data-key="dap50">19.2</td><td data-key="dap75">4.9</td><td data-key="daps">2.9</td><td data-key="dapm">19.0</td><td data-key="dapl">44.7</td><td data-key="dar1">1.9</td><td data-key="dar100">14.3</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="citation" aria-labelledby="citation-title">
+  <div class="text-column reveal">
+    <h2 id="citation-title">BibTeX</h2>
+    <div class="bibtex panel">
+<pre id="bibtex"><code>@article{uijlings20264rrow,
+  title   = {One 4RROW, Every Target: Unified 4D Reconstruction and Recognition},
+  author  = {Uijlings, Jasper R. R. and Pellegrini, Stefano and
+             Sherbondy, Anthony and Barberteguy, Victor and
+             Le Moing, Guillaume and Koch, Sebastian and
+             Schmid, Cordelia and Sajjadi, Mehdi S. M.},
+  journal = {arXiv},
+  year    = {2026}
+}</code></pre>
+      <div class="bibtex-actions">
+        <button type="button" class="button button-small" data-copy-target="#bibtex">Copy BibTeX</button>
+        <span class="copy-status" data-role="copy-status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>

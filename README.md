@@ -1,31 +1,37 @@
-# arrow
+# One 4RROW, Every Target: Unified 4D Reconstruction and Recognition
 
-TODO(b/575770170): Add a description for your new project, explain what is
-being released here, etc... Additional, the following sections are normally
-expected for all releases. Feel free to add additional sections if appropriate
-for your project.
+Project website for **One 4RROW, Every Target: Unified 4D Reconstruction and
+Recognition** (**4**D **R**econstruction and **R**ecognition of **O**bjects in
+**V**ariable-length **V**ideos).
 
-## Installation
+4RROW is a single feedforward model that jointly performs 4D reconstruction,
+point tracking, and recognition from a single input video of arbitrary length.
 
-Write instructions for how the user should install your code. The instructions
-should ideally be valid when copy-pasted. You can combine this with the Usage
-section if there's no separate installation step.
+## Local preview
 
-## Usage
+Serve the repository root with any static HTTP server:
 
-Write example usage of your code. The instructions should ideally be valid when
-copy-pasted, and will be used by your technical reviewer to verify that your
-package functions correctly.
+```bash
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000/` in a browser. By default, scene media and 3D
+containers are loaded from `https://storage.googleapis.com/arrow-assets/`. To
+override the media asset base URL (for example, when testing against a local
+`media/` directory), pass `?assets=<base_url>` in the query string (e.g.,
+`http://localhost:8000/?assets=.`).
 
 ## Citing this work
 
-Add citation details here, usually a pastable BibTeX snippet:
-
 ```
-@article{publicationname,
-      title={Publication Name},
-      author={Author One and Author Two and Author Three},
-      year={2026},
+@article{uijlings20264rrow,
+  title   = {One 4RROW, Every Target: Unified 4D Reconstruction and Recognition},
+  author  = {Uijlings, Jasper R. R. and Pellegrini, Stefano and
+             Sherbondy, Anthony and Barberteguy, Victor and
+             Le Moing, Guillaume and Koch, Sebastian and
+             Schmid, Cordelia and Sajjadi, Mehdi S. M.},
+  journal = {arXiv},
+  year    = {2026}
 }
 ```
 
