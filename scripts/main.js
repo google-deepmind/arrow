@@ -44,7 +44,7 @@ const SECTION_MODULES = {
   '[data-benchmarks]': () => import('./ui/benchmark_charts.js?v=3'),
 };
 
-const DEFAULT_ASSETS_BASE = 'https://storage.googleapis.com/arrow-assets';
+const DEFAULT_ASSETS_BASE = 'https://storage.googleapis.com/arrow-dart-assets';
 const assetsOverride =
     (new URLSearchParams(window.location.search).get('assets') || '')
         .replace(/\/+$/, '');
@@ -242,7 +242,28 @@ function wireCopyButtons() {
   }
 }
 
+/** Prevents right-click save/download menus on interactive demo media. */
+function disableDemoMediaContextMenu() {
+  const mediaSelector = [
+    'video',
+    'canvas',
+    '.scene-option',
+    '.stage-input',
+    '.video-panel',
+    '.video-stack',
+    '.motion-panel',
+  ].join(', ');
+  document.addEventListener('contextmenu', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (target && target.closest('[data-demo]') &&
+        target.closest(mediaSelector)) {
+      event.preventDefault();
+    }
+  });
+}
+
 trackNavScroll();
 revealOnScroll();
 wireCopyButtons();
+disableDemoMediaContextMenu();
 mountInteractiveSections();

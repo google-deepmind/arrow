@@ -25,7 +25,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="One 4RROW, Every Target: Unified 4D Reconstruction and Recognition">
 <meta property="og:description" content="A single feedforward model for unified 4D reconstruction and recognition from a dynamic monocular video.">
-<meta property="og:image" content="media/social_preview.jpg">
+<meta property="og:image" content="https://google-deepmind.github.io/arrow/media/social_preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,8 +34,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@100..900&display=swap">
 <link rel="preload" href="data/scenes.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="styles.css?v=5">
-<script type="module" src="scripts/main.js?v=3"></script>
+<link rel="stylesheet" href="styles.css?v=7">
+<script type="module" src="scripts/main.js?v=4"></script>
 </head>
 <body>
 <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -75,14 +75,14 @@
     <!-- ===== AUTHORS AND LINKS (see README.md) ===== -->
     <div class="hero-meta">
       <p class="hero-authors">
-        <a href="https://research.google/people/jasper-uijlings/" target="_blank" rel="noopener noreferrer">Jasper R. R. Uijlings</a><sup>1</sup><sup class="equal-mark">†</sup>,
-        <a href="https://openreview.net/profile?id=~Stefano_Pellegrini1" target="_blank" rel="noopener noreferrer">Stefano Pellegrini</a><sup>1</sup><sup class="equal-mark">†</sup>,
-        <a href="https://openreview.net/profile?id=~Anthony_Sherbondy2" target="_blank" rel="noopener noreferrer">Anthony Sherbondy</a><sup>1</sup><sup class="equal-mark">†</sup>,
-        <a href="https://victorbbt.github.io/" target="_blank" rel="noopener noreferrer">Victor Barberteguy</a><sup>1,2</sup>,
-        <a href="https://16lemoing.github.io/" target="_blank" rel="noopener noreferrer">Guillaume Le Moing</a><sup>1</sup>,
-        <a href="https://kochsebastian.com/" target="_blank" rel="noopener noreferrer">Sebastian Koch</a><sup>1</sup>,
-        <a href="https://thoth.inrialpes.fr/~schmid/" target="_blank" rel="noopener noreferrer">Cordelia Schmid</a><sup>1</sup>,
-        <a href="https://msajjadi.com/" target="_blank" rel="noopener noreferrer">Mehdi S. M. Sajjadi</a><sup>1</sup>
+        <span class="hero-author">Jasper R. R. Uijlings</span><sup>1</sup><sup class="equal-mark">†</sup>,
+        <span class="hero-author">Stefano Pellegrini</span><sup>1</sup><sup class="equal-mark">†</sup>,
+        <span class="hero-author">Anthony Sherbondy</span><sup>1</sup><sup class="equal-mark">†</sup>,
+        <span class="hero-author">Victor Barberteguy</span><sup>1,2</sup>,
+        <span class="hero-author">Guillaume Le Moing</span><sup>1</sup>,
+        <span class="hero-author">Sebastian Koch</span><sup>1</sup>,
+        <span class="hero-author">Cordelia Schmid</span><sup>1</sup>,
+        <span class="hero-author">Mehdi S. M. Sajjadi</span><sup>1</sup>
       </p>
       <p class="hero-equal"><span class="equal-mark">†</span> Equal contribution</p>
       <p class="hero-affiliations"><span class="hero-affiliation"><sup>1</sup>Google</span><span class="hero-affiliation"><sup>2</sup>École Nationale des Ponts et Chaussées</span></p>
@@ -112,7 +112,7 @@
       <div class="load-line" data-role="load-line" hidden><span></span></div>
     </div>
     <figure class="stage-input panel">
-      <video data-role="input-video" src="https://storage.googleapis.com/arrow-assets/media/scenes/orchid/masks.mp4" poster="https://storage.googleapis.com/arrow-assets/media/scenes/orchid/masks_poster.webp" width="384" height="384" muted playsinline preload="auto" aria-label="Input video of a man holding an orchid, with the predicted instance mask"></video>
+      <video data-role="input-video" src="https://storage.googleapis.com/arrow-dart-assets/media/scenes/orchid/masks.mp4" poster="https://storage.googleapis.com/arrow-dart-assets/media/scenes/orchid/masks_poster.webp" width="384" height="384" muted playsinline disablepictureinpicture controlslist="nodownload noplaybackrate" preload="auto" aria-label="Input video of a man holding an orchid, with the predicted instance mask"></video>
       <figcaption>Input video + predicted mask</figcaption>
     </figure>
     <div class="playback">
@@ -132,7 +132,7 @@
     <figure class="walkthrough-figure-wrap">
       <div class="walkthrough-scroll">
         <div class="walkthrough-figure">
-          <img src="media/figures/architecture_1200.webp" srcset="media/figures/architecture_1200.webp 1200w, media/figures/architecture_2400.webp 2400w" sizes="(min-width: 1248px) 1200px, calc(100vw - 32px)" width="1200" height="447" alt="Architecture of 4RROW: frame-patch tokenizer, TimeDINO encoder with per-frame, interleaved and global attention, EoMT object queries, and a pointwise decoder with per-task heads and class projection." loading="lazy" decoding="async">
+          <img src="media/figures/architecture_1200.webp?v=14" srcset="media/figures/architecture_1200.webp?v=14 1200w, media/figures/architecture_2400.webp?v=14 2400w" sizes="(min-width: 1248px) 1200px, calc(100vw - 32px)" width="1200" height="431" alt="Architecture of 4RROW: frame-patch tokenizer, TimeDINO encoder with global attention and spatial/temporal RoPE, EoMT instance queries, and parallel geometry and instance pointwise decoders with mask inner product and class projection." loading="lazy" decoding="async">
           <div class="walkthrough-highlight" aria-hidden="true"></div>
         </div>
       </div>
@@ -144,7 +144,7 @@
         <button type="button" class="walkthrough-step" id="method-tab-1"><span class="step-number">1</span>Frame-patch tokenizer</button>
         <button type="button" class="walkthrough-step" id="method-tab-2"><span class="step-number">2</span>TimeDINO encoder</button>
         <button type="button" class="walkthrough-step" id="method-tab-3"><span class="step-number">3</span>Instance queries (EoMT-style)</button>
-        <button type="button" class="walkthrough-step" id="method-tab-4"><span class="step-number">4</span>Point-wise decoder</button>
+        <button type="button" class="walkthrough-step" id="method-tab-4"><span class="step-number">4</span>Point-wise decoders</button>
         <button type="button" class="walkthrough-step" id="method-tab-5"><span class="step-number">5</span>Segmentation</button>
       </div>
       <div class="walkthrough-bodies">
@@ -152,27 +152,27 @@
           <h3><span class="step-number">0</span>Overview</h3>
           <p>We introduce 4RROW, a single feedforward model which jointly performs 4D reconstruction, point tracking, and recognition from a single input video of arbitrary length. This enables extraction of semantic 4D instances of dynamic objects.</p>
         </section>
-        <section class="walkthrough-body" id="method-step-1" data-box="0.112 0.14 0.172 0.75">
+        <section class="walkthrough-body" id="method-step-1" data-box="0.111 0.120 0.172 0.743">
           <h3><span class="step-number">1</span>Frame-patch tokenizer</h3>
           <p>Each frame's N patch tokens get N<sub>prefix</sub> = 7 prefix tokens: camera metadata, two learned tokens for scale and focal length, and DINOv3's four registers.</p>
           <div class="equation"><math display="block"><msub><mi>Z</mi><mi>t</mi></msub><mo>=</mo><mo>[</mo><msubsup><mi>Z</mi><mi>t</mi><mtext>meta</mtext></msubsup><mo>,</mo><msubsup><mi>Z</mi><mi>t</mi><mtext>extra</mtext></msubsup><mo>,</mo><msubsup><mi>Z</mi><mi>t</mi><mtext>reg</mtext></msubsup><mo>,</mo><msubsup><mi>Z</mi><mi>t</mi><mtext>patch</mtext></msubsup><mo>]</mo><mo>∈</mo><msup><mi>ℝ</mi><mrow><mo>(</mo><msub><mi>N</mi><mtext>prefix</mtext></msub><mo>+</mo><mi>N</mi><mo>)</mo><mo>×</mo><mi>D</mi></mrow></msup></math><span class="equation-number">(1)</span></div>
         </section>
-        <section class="walkthrough-body" id="method-step-2" data-box="0.238 0 0.433 0.765">
+        <section class="walkthrough-body" id="method-step-2" data-box="0.238 0.015 0.430 0.775">
           <h3><span class="step-number">2</span>TimeDINO encoder</h3>
-          <p>We upgrade the image-pretrained <a href="https://arxiv.org/abs/2508.10104" target="_blank" rel="noopener noreferrer">DINOv3</a> encoder into a video encoder by using first per-frame attention and then alternating global attention. More importantly, we make it time-aware by using temporal <a href="https://arxiv.org/abs/2104.09864" target="_blank" rel="noopener noreferrer">RoPE</a> in the global attention layers.</p>
+          <p>We upgrade the image-pretrained <a href="https://arxiv.org/abs/2508.10104" target="_blank" rel="noopener noreferrer">DINOv3</a> encoder into a video encoder using global attention across all tokens of all frames. More importantly, we make it time-aware via factorized spatial and temporal <a href="https://arxiv.org/abs/2104.09864" target="_blank" rel="noopener noreferrer">RoPE</a> (generalized with <a href="https://arxiv.org/abs/2502.02562" target="_blank" rel="noopener noreferrer">STRING</a> so RoPE frequencies can be finetuned).</p>
         </section>
-        <section class="walkthrough-body" id="method-step-3" data-box="0.44 0 0.607 0.99">
+        <section class="walkthrough-body" id="method-step-3" data-box="0.440 0.015 0.607 0.993">
           <h3><span class="step-number">3</span>Instance queries (EoMT-style)</h3>
-          <p>We add instance queries before the last 4 layers of the decoder to avoid needing a separate segmentation decoder, following <a href="https://arxiv.org/abs/2503.19108" target="_blank" rel="noopener noreferrer">EoMT</a>. Refined instance queries are used to predict masks and class labels.</p>
+          <p>We add instance queries before the last 4 layers of the encoder to avoid needing a separate segmentation decoder, following <a href="https://arxiv.org/abs/2503.19108" target="_blank" rel="noopener noreferrer">EoMT</a>. Refined instance queries are mean-pooled across frames and used to predict masks and class labels.</p>
         </section>
-        <section class="walkthrough-body" id="method-step-4" data-box="0.62 0 1 0.765">
-          <h3><span class="step-number">4</span>Point-wise decoder</h3>
-          <p>We anchor point queries to time by using the corresponding mean frame embedding. This generalizes the point queries of <a href="https://d4rt-paper.github.io/" target="_blank" rel="noopener noreferrer">D4RT</a> to work on variable-length videos. Point queries predict geometry such as 3D points, motion, but also instance embeddings which are used to predict segmentation masks.</p>
+        <section class="walkthrough-body" id="method-step-4" data-box="0.620 0.015 0.996 0.768">
+          <h3><span class="step-number">4</span>Point-wise decoders</h3>
+          <p>We anchor independent point queries to time using the corresponding mean frame embeddings, generalizing <a href="https://d4rt-paper.github.io/" target="_blank" rel="noopener noreferrer">D4RT</a> to variable-length videos. Two lightweight cross-attention decoders process these queries: a geometry decoder predicting 3D points, motion, and visibility, and an instance decoder predicting instance embeddings.</p>
         </section>
-        <section class="walkthrough-body" id="method-step-5" data-box="0.62 0.765 1 0.99">
+        <section class="walkthrough-body" id="method-step-5" data-box="0.620 0.655 0.996 0.993">
           <h3><span class="step-number">5</span>Segmentation</h3>
-          <p>Masks are predicted by taking the inner product of refined instance queries and the instance embeddings.</p>
-          <p>Classes are predicted by applying a small MLP on the refined instance queries.</p>
+          <p>Masks are predicted by taking the inner product of the refined instance queries and the decoded instance embeddings.</p>
+          <p>Classes are predicted via a linear class projection of the refined instance queries matched against normalized CLIP text embeddings.</p>
         </section>
         <div class="walkthrough-nav">
           <button type="button" class="button button-small" data-role="previous">Previous</button>
@@ -198,8 +198,8 @@
       <div class="scene-strip" data-role="scene-selector"></div>
       <div class="demo-grid">
         <div class="panel video-stack" data-role="video-panel">
-          <video data-role="input-video" width="384" height="384" muted playsinline aria-label="Input video"></video>
-          <video data-role="masks-video" width="384" height="384" muted playsinline aria-label="Predicted 2D instance masks"></video>
+          <video data-role="input-video" width="384" height="384" muted playsinline disablepictureinpicture controlslist="nodownload noplaybackrate" aria-label="Input video"></video>
+          <video data-role="masks-video" width="384" height="384" muted playsinline disablepictureinpicture controlslist="nodownload noplaybackrate" aria-label="Predicted 2D instance masks"></video>
           <div class="segmented panel-toolbar" role="group" aria-label="Video layer">
             <button type="button" data-layer="input" aria-pressed="false">Input</button>
             <button type="button" data-layer="masks" aria-pressed="true">2D masks</button>
@@ -223,7 +223,7 @@
   <article class="result" aria-labelledby="motion-title">
     <div class="text-column reveal">
       <h3 id="motion-title">See How Each Object in the Scene Moves in 3D</h3>
-      <p>Hover over any object or the background in the video, or click a color box above the video, to inspect its corresponding 3D point cloud motion.</p>
+      <p>Hover over any object or the background in the video, or click a color box above the video, to inspect its corresponding 3D point cloud (with 3D motion tracks for foreground objects).</p>
     </div>
     <div class="demo demo-narrow reveal" data-demo="object-motion">
       <div class="scene-strip" data-role="scene-selector"></div>
@@ -259,7 +259,7 @@
       <div class="scene-strip" data-role="scene-selector"></div>
       <div class="demo-grid">
         <figure class="panel video-panel" data-role="video-panel">
-          <video width="384" height="384" muted playsinline aria-label="Input video with the predicted instance mask"></video>
+          <video width="384" height="384" muted playsinline disablepictureinpicture controlslist="nodownload noplaybackrate" aria-label="Input video with the predicted instance mask"></video>
           <figcaption class="panel-label">Input + 2D mask</figcaption>
         </figure>
         <div class="panel demo-view" data-role="view-panel">
@@ -299,11 +299,11 @@
       <div class="scene-strip" data-role="scene-selector"></div>
       <div class="comparison-grid">
         <figure class="panel video-panel" data-role="d4rt-panel">
-          <video data-role="d4rt-video" width="384" height="384" muted playsinline aria-label="D4RT segmentation, obtained by thresholding point motion"></video>
+          <video data-role="d4rt-video" width="384" height="384" muted playsinline disablepictureinpicture controlslist="nodownload noplaybackrate" aria-label="D4RT segmentation, obtained by thresholding point motion"></video>
           <figcaption class="panel-label label-baseline">D4RT · segments by motion</figcaption>
         </figure>
         <figure class="panel video-panel" data-role="ours-panel">
-          <video data-role="ours-video" width="384" height="384" muted playsinline aria-label="4RROW instance segmentation"></video>
+          <video data-role="ours-video" width="384" height="384" muted playsinline disablepictureinpicture controlslist="nodownload noplaybackrate" aria-label="4RROW instance segmentation"></video>
           <figcaption class="panel-label label-ours">4RROW · segments instances</figcaption>
         </figure>
         <div class="panel comparison-view" data-role="view-panel">
@@ -329,41 +329,41 @@
   </div>
 
   <div class="benchmark reveal">
-    <h3>Video instance segmentation (AP ↑)</h3>
-    <p>4RROW was trained in the open-vocabulary setting as defined in <a href="https://arxiv.org/abs/2312.13305" target="_blank" rel="noopener noreferrer">DVIS++</a>.</p>
+    <h3>Video instance segmentation (AP ↑) &amp; 3D tracking (AJ ↑)</h3>
+    <p>Evaluated with a single unified model across video instance segmentation, 3D point tracking, and 4D point cloud reconstruction.</p>
     <ul class="chart-legend">
-      <li data-kind="ours">4RROW (open-vocabulary)</li>
-      <li data-kind="baseline">open-vocabulary 2D model</li>
-      <li data-kind="closed">closed-vocabulary 2D model</li>
+      <li data-kind="ours">4RROW (unified 4D model)</li>
+      <li data-kind="baseline">Single-model baseline (*384px input for SAM3)</li>
+      <li data-kind="closed">Per-dataset specialized weights†</li>
     </ul>
-    <div class="chart" data-chart data-table="#table-video" data-keys="ytvis19,ytvis21,ovis"></div>
-    <p class="note">As shown above, 4RROW outperforms the state-of-the-art in the open-vocabulary setting despite being a simpler model which also predicts geometry.</p>
-    <p class="note">On geometry 4RROW is competitive with the state-of-the-art despite having additional segmentation capabilities (See Table 1).</p>
+    <div class="chart" data-chart data-table="#table-video" data-keys="ovis,ytvis19,ytvis21"></div>
+    <p class="note">4RROW outperforms specialized VIS models LOMM and DVIS++ on the occlusion-heavy OVIS benchmark (+5.8 and +4.1 AP) and outperforms <a href="https://arxiv.org/abs/2511.16719" target="_blank" rel="noopener noreferrer">SAM3</a> on YTVIS’19 and YTVIS’21, while remaining competitive with per-dataset specialized weights.</p>
+    <div class="chart" data-chart data-table="#table-video" data-keys="tapvid3d"></div>
+    <p class="note">On 3D tracking, 4RROW sets a new state of the art on TAPVid-3D (0.225 vs 0.212 AJ for <a href="https://d4rt-paper.github.io/" target="_blank" rel="noopener noreferrer">D4RT</a>). On 4D point cloud reconstruction (Table 1), 4RROW achieves state-of-the-art error on ScanNet (0.026 vs 0.028 L<sub>1</sub>) and trails only D4RT on Sintel (0.962 vs 0.768 L<sub>1</sub>).</p>
     <details class="table-details">
-      <summary>Table 1 · Video depth, point cloud and video instance segmentation</summary>
+      <summary>Table 1 · Video instance segmentation, 3D tracking, and 4D point cloud</summary>
       <div class="table-scroll">
         <table id="table-video">
-          <caption>Video Depth, Point Cloud, and Video Instance Segmentation. 4RROW achieves strong results on video depth estimation and point cloud reconstruction, while outperforming open-vocabulary methods on VIS and remaining competitive with specialized 2D closed-vocabulary systems. † Uses MinVis for association.</caption>
+          <caption>Video Instance Segmentation, 3D Tracking, and 4D Point Cloud Reconstruction. 4RROW achieves the best results on 3D tracking and ScanNet 4D point cloud reconstruction while being competitive on video instance segmentation and dynamic Sintel reconstruction. * For a fairer comparison, we fed 384 resolution videos to SAM3 (which still upsamples internally to 1008). † LOMM and DVIS++ use a different set of weights for each dataset.</caption>
           <thead>
-            <tr><th rowspan="2" scope="col">Method</th><th colspan="3" scope="colgroup">Video Instance Seg. (AP ↑)</th><th colspan="2" scope="colgroup">Video Depth (AbsRel ↓)</th><th colspan="2" scope="colgroup">Point Cloud (L1 ↓)</th></tr>
-            <tr><th scope="col" data-key="ytvis19">YTVIS’19</th><th scope="col" data-key="ytvis21">YTVIS’21</th><th scope="col" data-key="ovis">OVIS</th><th scope="col" data-key="depth-sintel">Sintel</th><th scope="col" data-key="depth-scannet">ScanNet</th><th scope="col" data-key="points-sintel">Sintel</th><th scope="col" data-key="points-scannet">ScanNet</th></tr>
+            <tr><th rowspan="2" scope="col">Method</th><th colspan="3" scope="colgroup">Video Instance Seg. (AP ↑)</th><th colspan="1" scope="colgroup">3D Tracking (AJ ↑)</th><th colspan="2" scope="colgroup">4D Point Cloud (L<sub>1</sub> ↓)</th></tr>
+            <tr><th scope="col" data-key="ovis">OVIS</th><th scope="col" data-key="ytvis19">YTVIS’19</th><th scope="col" data-key="ytvis21">YTVIS’21</th><th scope="col" data-key="tapvid3d" data-chart-label="3D tracking · TAPVid-3D (AJ ↑)">TAPVid-3D</th><th scope="col" data-key="points-sintel">Sintel</th><th scope="col" data-key="points-scannet">ScanNet</th></tr>
           </thead>
           <tbody>
-            <tr class="table-group"><th colspan="8" scope="colgroup">3D Reconstruction</th></tr>
-            <tr data-kind="baseline" data-label="MegaSaM"><th scope="row">MegaSaM</th><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="ovis">–</td><td data-key="depth-sintel">0.342</td><td data-key="depth-scannet">0.050</td><td data-key="points-sintel">1.531</td><td data-key="points-scannet">0.072</td></tr>
-            <tr data-kind="baseline" data-label="VGGT"><th scope="row">VGGT</th><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="ovis">–</td><td data-key="depth-sintel">0.318</td><td data-key="depth-scannet">0.044</td><td data-key="points-sintel">1.582</td><td data-key="points-scannet">0.063</td></tr>
-            <tr data-kind="baseline" data-label="MapAnything"><th scope="row">MapAnything</th><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="ovis">–</td><td data-key="depth-sintel">0.397</td><td data-key="depth-scannet">0.043</td><td data-key="points-sintel">1.718</td><td data-key="points-scannet">0.064</td></tr>
-            <tr data-kind="baseline" data-label="SpatialTrackerV2"><th scope="row">SpatialTrackerV2</th><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="ovis">–</td><td data-key="depth-sintel">0.209</td><td data-key="depth-scannet">0.027</td><td data-key="points-sintel">1.375</td><td data-key="points-scannet">0.036</td></tr>
-            <tr data-kind="baseline" data-label="π3"><th scope="row">π3</th><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="ovis">–</td><td data-key="depth-sintel">0.241</td><td data-key="depth-scannet">0.021</td><td data-key="points-sintel">1.139</td><td data-key="points-scannet">0.030</td></tr>
-            <tr data-kind="baseline" data-label="D4RT"><th scope="row">D4RT</th><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="ovis">–</td><td data-key="depth-sintel">0.171</td><td data-key="depth-scannet">0.020</td><td data-key="points-sintel">0.768</td><td data-key="points-scannet">0.028</td></tr>
-            <tr class="table-group"><th colspan="8" scope="colgroup">2D Video Instance Segmentation (Closed-Vocab)</th></tr>
-            <tr data-kind="closed" data-label="DVIS++ (closed vocab)"><th scope="row"><a href="https://arxiv.org/abs/2312.13305" target="_blank" rel="noopener noreferrer">DVIS++</a></th><td data-key="ytvis19">68.3</td><td data-key="ytvis21">63.9</td><td data-key="ovis">53.4</td><td data-key="depth-sintel">–</td><td data-key="depth-scannet">–</td><td data-key="points-sintel">–</td><td data-key="points-scannet">–</td></tr>
-            <tr data-kind="closed" data-label="LOMM (closed vocab)"><th scope="row"><a href="https://arxiv.org/abs/2507.19754" target="_blank" rel="noopener noreferrer">LOMM</a></th><td data-key="ytvis19">70.1</td><td data-key="ytvis21">66.2</td><td data-key="ovis">51.7</td><td data-key="depth-sintel">–</td><td data-key="depth-scannet">–</td><td data-key="points-sintel">–</td><td data-key="points-scannet">–</td></tr>
-            <tr class="table-group"><th colspan="8" scope="colgroup">2D Video Instance Segmentation (Open-Vocab)</th></tr>
-            <tr data-kind="baseline" data-label="FC-CLIP† (open vocab)"><th scope="row"><a href="https://arxiv.org/abs/2308.02487" target="_blank" rel="noopener noreferrer">FC-CLIP</a>†</th><td data-key="ytvis19">57.3</td><td data-key="ytvis21">52.8</td><td data-key="ovis">31.5</td><td data-key="depth-sintel">–</td><td data-key="depth-scannet">–</td><td data-key="points-sintel">–</td><td data-key="points-scannet">–</td></tr>
-            <tr data-kind="baseline" data-label="DVIS++ (open vocab)"><th scope="row"><a href="https://arxiv.org/abs/2312.13305" target="_blank" rel="noopener noreferrer">DVIS++</a></th><td data-key="ytvis19">61.1</td><td data-key="ytvis21">56.7</td><td data-key="ovis">40.6</td><td data-key="depth-sintel">–</td><td data-key="depth-scannet">–</td><td data-key="points-sintel">–</td><td data-key="points-scannet">–</td></tr>
-            <tr class="table-group"><th colspan="8" scope="colgroup">Unified Video Instance Segmentation (Open-Vocab) + 3D Reconstruction</th></tr>
-            <tr data-kind="ours" data-label="4RROW (open vocab)"><th scope="row">4RROW (Ours)</th><td data-key="ytvis19">69.0</td><td data-key="ytvis21">62.1</td><td data-key="ovis">52.3</td><td data-key="depth-sintel">0.251</td><td data-key="depth-scannet">0.025</td><td data-key="points-sintel">0.897</td><td data-key="points-scannet">0.032</td></tr>
+            <tr class="table-group"><th colspan="7" scope="colgroup">3D/4D Reconstruction &amp; Tracking</th></tr>
+            <tr data-kind="baseline" data-label="MegaSaM"><th scope="row">MegaSaM</th><td data-key="ovis">–</td><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="tapvid3d">–</td><td data-key="points-sintel">1.531</td><td data-key="points-scannet">0.072</td></tr>
+            <tr data-kind="baseline" data-label="VGGT"><th scope="row">VGGT</th><td data-key="ovis">–</td><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="tapvid3d">–</td><td data-key="points-sintel">1.582</td><td data-key="points-scannet">0.063</td></tr>
+            <tr data-kind="baseline" data-label="VGGT-Ω"><th scope="row"><a href="https://arxiv.org/abs/2605.15195" target="_blank" rel="noopener noreferrer">VGGT-Ω</a></th><td data-key="ovis">–</td><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="tapvid3d">–</td><td data-key="points-sintel">1.139</td><td data-key="points-scannet">0.037</td></tr>
+            <tr data-kind="baseline" data-label="MapAnything"><th scope="row">MapAnything</th><td data-key="ovis">–</td><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="tapvid3d">–</td><td data-key="points-sintel">1.718</td><td data-key="points-scannet">0.064</td></tr>
+            <tr data-kind="baseline" data-label="π³"><th scope="row">π<sup>3</sup></th><td data-key="ovis">–</td><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="tapvid3d">–</td><td data-key="points-sintel">1.139</td><td data-key="points-scannet">0.030</td></tr>
+            <tr data-kind="baseline" data-label="SpatialTrackerV2"><th scope="row"><a href="https://arxiv.org/abs/2507.12462" target="_blank" rel="noopener noreferrer">SpatialTrackerV2</a></th><td data-key="ovis">–</td><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="tapvid3d">0.140</td><td data-key="points-sintel">1.375</td><td data-key="points-scannet">0.036</td></tr>
+            <tr data-kind="baseline" data-label="D4RT"><th scope="row"><a href="https://d4rt-paper.github.io/" target="_blank" rel="noopener noreferrer">D4RT</a></th><td data-key="ovis">–</td><td data-key="ytvis19">–</td><td data-key="ytvis21">–</td><td data-key="tapvid3d">0.212</td><td data-key="points-sintel">0.768</td><td data-key="points-scannet">0.028</td></tr>
+            <tr class="table-group"><th colspan="7" scope="colgroup">2D Video Instance Segmentation</th></tr>
+            <tr data-kind="closed" data-label="DVIS++†"><th scope="row"><a href="https://arxiv.org/abs/2312.13305" target="_blank" rel="noopener noreferrer">DVIS++</a>†</th><td data-key="ovis">53.4</td><td data-key="ytvis19">68.3</td><td data-key="ytvis21">63.9</td><td data-key="tapvid3d">–</td><td data-key="points-sintel">–</td><td data-key="points-scannet">–</td></tr>
+            <tr data-kind="closed" data-label="LOMM†"><th scope="row"><a href="https://arxiv.org/abs/2507.19754" target="_blank" rel="noopener noreferrer">LOMM</a>†</th><td data-key="ovis">51.7</td><td data-key="ytvis19">70.1</td><td data-key="ytvis21">66.2</td><td data-key="tapvid3d">–</td><td data-key="points-sintel">–</td><td data-key="points-scannet">–</td></tr>
+            <tr data-kind="baseline" data-label="SAM3*"><th scope="row"><a href="https://arxiv.org/abs/2511.16719" target="_blank" rel="noopener noreferrer">SAM3</a>*</th><td data-key="ovis">58.1</td><td data-key="ytvis19">55.7</td><td data-key="ytvis21">55.1</td><td data-key="tapvid3d">–</td><td data-key="points-sintel">–</td><td data-key="points-scannet">–</td></tr>
+            <tr class="table-group"><th colspan="7" scope="colgroup">Unified Video Instance Segmentation + 3D/4D Reconstruction &amp; Tracking</th></tr>
+            <tr data-kind="ours" data-label="4RROW"><th scope="row">4RROW (Ours)</th><td data-key="ovis">57.5</td><td data-key="ytvis19">66.0</td><td data-key="ytvis21">62.3</td><td data-key="tapvid3d">0.225</td><td data-key="points-sintel">0.962</td><td data-key="points-scannet">0.026</td></tr>
           </tbody>
         </table>
       </div>
@@ -374,7 +374,7 @@
     <h3>Combined reconstruction and recognition: ScanNet++ (3D mIoU ↑)</h3>
     <p>3D mIoU (from <a href="https://arxiv.org/abs/2510.22706" target="_blank" rel="noopener noreferrer">IGGT</a>): a 10 cm voxel is correct only if occupancy and class are both right.</p>
     <div class="chart" data-chart data-table="#table-scannet" data-keys="validation-3d,iggt-3d"></div>
-    <p class="note">Full validation set: 25.8 vs 20.6 for <a href="https://victorbbt.github.io/Pano3D/" target="_blank" rel="noopener noreferrer">Pano3D</a>. Oracle semantics 44.9 vs 26.9 (better geometry); oracle geometry 46.9 vs 49.2 and 2D mIoU 51.0 vs 54.9 (Pano3D better on semantics). On IGGT's 9 scenes Pano3D leads on average (29.5 vs 25.9): 4RROW wins 7, but fails on two with only 6–9 widely spaced frames.</p>
+    <p class="note">Full validation set: 27.6 vs 20.6 3D mIoU for <a href="https://victorbbt.github.io/Pano3D/" target="_blank" rel="noopener noreferrer">Pano3D</a> (52.6 vs 54.9 2D mIoU, as Pano3D initializes from a pretrained Mask2Former head). On IGGT’s 9 training scenes (28.7 vs 29.5 3D mIoU), 4RROW outperforms all other baselines and nearly matches Pano3D despite the scenes containing only 6–9 frames spaced ~14 s apart, which is out of distribution for 4RROW’s temporal RoPE trained on ~16 s clips.</p>
     <details class="table-details">
       <summary>Table 2 · Combined reconstruction and recognition on ScanNet++</summary>
       <div class="table-scroll">
@@ -389,7 +389,7 @@
             <tr data-kind="baseline" data-label="Feature-3DGS"><th scope="row"><a href="https://arxiv.org/abs/2312.03203" target="_blank" rel="noopener noreferrer">Feature-3DGS</a></th><td data-key="validation-3d">–</td><td data-key="validation-2d">–</td><td data-key="iggt-3d">10.6</td><td data-key="iggt-2d">22.5</td></tr>
             <tr data-kind="baseline" data-label="IGGT"><th scope="row"><a href="https://arxiv.org/abs/2510.22706" target="_blank" rel="noopener noreferrer">IGGT</a></th><td data-key="validation-3d">–</td><td data-key="validation-2d">–</td><td data-key="iggt-3d">20.1</td><td data-key="iggt-2d">31.3</td></tr>
             <tr data-kind="baseline" data-label="Pano3D"><th scope="row"><a href="https://victorbbt.github.io/Pano3D/" target="_blank" rel="noopener noreferrer">Pano3D</a> (Pi3)</th><td data-key="validation-3d">20.6</td><td data-key="validation-2d">54.9</td><td data-key="iggt-3d">29.5</td><td data-key="iggt-2d">52.5</td></tr>
-            <tr data-kind="ours" data-label="4RROW"><th scope="row">4RROW (Ours)</th><td data-key="validation-3d">25.8</td><td data-key="validation-2d">51.0</td><td data-key="iggt-3d">25.9</td><td data-key="iggt-2d">50.6</td></tr>
+            <tr data-kind="ours" data-label="4RROW"><th scope="row">4RROW (Ours)</th><td data-key="validation-3d">27.6</td><td data-key="validation-2d">52.6</td><td data-key="iggt-3d">28.7</td><td data-key="iggt-2d">51.4</td></tr>
           </tbody>
         </table>
       </div>
@@ -400,18 +400,18 @@
     <h3>Dynamic reconstruction and recognition: Waymo Open (DAP ↑)</h3>
     <p>Depth-aware AP: a mask pixel counts only if its depth is within 25 % of LiDAR. Evaluated on pedestrian and car using the front camera. <a href="https://victorbbt.github.io/Pano3D/" target="_blank" rel="noopener noreferrer">Pano3D</a> was retrained on Waymo as baseline.</p>
     <div class="chart" data-chart data-table="#table-waymo" data-keys="dap"></div>
-    <p class="note">4RROW strongly outperforms <a href="https://victorbbt.github.io/Pano3D/" target="_blank" rel="noopener noreferrer">Pano3D</a>. The difference is large because Pano3D was meant for static scenes while 4RROW was made for dynamic scenes.</p>
+    <p class="note">4RROW more than doubles <a href="https://victorbbt.github.io/Pano3D/" target="_blank" rel="noopener noreferrer">Pano3D</a> across metrics (9.0 vs 3.8 DAP, 19.9 vs 9.5 DAP<sub>50</sub>). The difference is large because Pano3D was meant for static scenes while 4RROW was made for dynamic scenes.</p>
     <details class="table-details">
       <summary>Table 3 · Dynamic reconstruction and recognition on Waymo</summary>
       <div class="table-scroll">
         <table id="table-waymo">
           <caption>Dynamic Reconstruction and Recognition on Waymo sequences. 4RROW strongly outperforms our adapted static baseline Pano3D demonstrating the benefit of combining 4D tracking and instance understanding.</caption>
           <thead>
-            <tr><th scope="col">Method</th><th scope="col" data-key="dap">DAP</th><th scope="col" data-key="dap50">DAP<sub>50</sub></th><th scope="col" data-key="dap75">DAP<sub>75</sub></th><th scope="col" data-key="daps">DAP<sub>S</sub></th><th scope="col" data-key="dapm">DAP<sub>M</sub></th><th scope="col" data-key="dapl">DAP<sub>L</sub></th><th scope="col" data-key="dar1">DAR<sub>1</sub></th><th scope="col" data-key="dar100" data-chart-label="DAR@100">DAR<sub>100</sub></th></tr>
+            <tr><th scope="col">Method</th><th scope="col" data-key="dap">DAP</th><th scope="col" data-key="dap50">DAP<sub>50</sub></th><th scope="col" data-key="daps">DAP<sub>S</sub></th><th scope="col" data-key="dapm">DAP<sub>M</sub></th><th scope="col" data-key="dapl">DAP<sub>L</sub></th><th scope="col" data-key="dar100" data-chart-label="DAR@100">DAR<sub>100</sub></th></tr>
           </thead>
           <tbody>
-            <tr data-kind="baseline" data-label="Pano3D"><th scope="row"><a href="https://victorbbt.github.io/Pano3D/" target="_blank" rel="noopener noreferrer">Pano3D</a></th><td data-key="dap">3.7</td><td data-key="dap50">9.3</td><td data-key="dap75">2.6</td><td data-key="daps">1.2</td><td data-key="dapm">5.8</td><td data-key="dapl">29.3</td><td data-key="dar1">1.6</td><td data-key="dar100">6.5</td></tr>
-            <tr data-kind="ours" data-label="4RROW"><th scope="row">4RROW</th><td data-key="dap">7.3</td><td data-key="dap50">19.2</td><td data-key="dap75">4.9</td><td data-key="daps">2.9</td><td data-key="dapm">19.0</td><td data-key="dapl">44.7</td><td data-key="dar1">1.9</td><td data-key="dar100">14.3</td></tr>
+            <tr data-kind="baseline" data-label="Pano3D"><th scope="row"><a href="https://victorbbt.github.io/Pano3D/" target="_blank" rel="noopener noreferrer">Pano3D</a></th><td data-key="dap">3.8</td><td data-key="dap50">9.5</td><td data-key="daps">1.1</td><td data-key="dapm">5.1</td><td data-key="dapl">28.9</td><td data-key="dar100">6.5</td></tr>
+            <tr data-kind="ours" data-label="4RROW"><th scope="row">4RROW</th><td data-key="dap">9.0</td><td data-key="dap50">19.9</td><td data-key="daps">2.6</td><td data-key="dapm">14.3</td><td data-key="dapl">61.5</td><td data-key="dar100">15.8</td></tr>
           </tbody>
         </table>
       </div>

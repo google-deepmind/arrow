@@ -74,6 +74,7 @@ body {
 }
 
 img, video, canvas { display: block; max-width: 100%; }
+video, .scene-option img { pointer-events: none; user-select: none; -webkit-user-drag: none; }
 figure { margin: 0; }
 button { color: inherit; font: inherit; }
 code, pre { font-family: var(--mono); }
@@ -186,7 +187,7 @@ h3 { font-size: 21px; font-weight: 620; line-height: 1.25; letter-spacing: -.015
 .hero-acronym b { color: var(--ink); }
 .hero-meta { margin-top: 16px; }
 .hero-authors { max-width: 760px; margin: 0 auto; font-size: 17px; font-weight: 560; line-height: 1.6; }
-.hero-authors a { text-decoration: none; white-space: nowrap; }
+.hero-authors a, .hero-author { text-decoration: none; white-space: nowrap; }
 .hero-authors a:hover { text-decoration: underline; }
 .hero-authors sup, .hero-affiliations sup { margin-left: 1px; font-size: .62em; font-weight: 500; }
 .hero-authors sup.equal-mark { margin-left: 2px; color: #b91c1c; font-size: 1em; font-weight: 700; vertical-align: .15em; }
