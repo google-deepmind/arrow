@@ -41,7 +41,7 @@ const DEMO_MODULES = {
 /** Static sections by selector; each module exports mount(root). */
 const SECTION_MODULES = {
   '[data-walkthrough]': () => import('./ui/method_walkthrough.js?v=2'),
-  '[data-benchmarks]': () => import('./ui/benchmark_charts.js?v=3'),
+  '[data-benchmarks]': () => import('./ui/benchmark_charts.js?v=4'),
 };
 
 const DEFAULT_ASSETS_BASE = 'https://storage.googleapis.com/arrow-dart-assets';

@@ -34,8 +34,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@100..900&display=swap">
 <link rel="preload" href="data/scenes.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="styles.css?v=7">
-<script type="module" src="scripts/main.js?v=4"></script>
+<link rel="stylesheet" href="styles.css?v=8">
+<script type="module" src="scripts/main.js?v=5"></script>
 </head>
 <body>
 <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -373,13 +373,18 @@
   <div class="benchmark reveal">
     <h3>Combined reconstruction and recognition: ScanNet++ (3D mIoU ↑)</h3>
     <p>3D mIoU (from <a href="https://arxiv.org/abs/2510.22706" target="_blank" rel="noopener noreferrer">IGGT</a>): a 10 cm voxel is correct only if occupancy and class are both right.</p>
+    <ul class="chart-legend">
+      <li data-kind="ours">4RROW</li>
+      <li data-kind="ours-outline">4RROW† (non-OOD: 48-frame inference, evaluated on original 9 frames)</li>
+      <li data-kind="baseline">Prior methods</li>
+    </ul>
     <div class="chart" data-chart data-table="#table-scannet" data-keys="validation-3d,iggt-3d"></div>
-    <p class="note">Full validation set: 27.6 vs 20.6 3D mIoU for <a href="https://victorbbt.github.io/Pano3D/" target="_blank" rel="noopener noreferrer">Pano3D</a> (52.6 vs 54.9 2D mIoU, as Pano3D initializes from a pretrained Mask2Former head). On IGGT’s 9 training scenes (28.7 vs 29.5 3D mIoU), 4RROW outperforms all other baselines and nearly matches Pano3D despite the scenes containing only 6–9 frames spaced ~14 s apart, which is out of distribution for 4RROW’s temporal RoPE trained on ~16 s clips.</p>
+    <p class="note">Full validation set: 31.5 vs 20.6 3D mIoU for <a href="https://victorbbt.github.io/Pano3D/" target="_blank" rel="noopener noreferrer">Pano3D</a> (52.6 vs 54.9 2D mIoU, as Pano3D initializes from a pretrained Mask2Former head). On IGGT’s 9 training scenes (28.1 vs 29.5 3D mIoU), 4RROW outperforms all other baselines and nearly matches Pano3D despite the scenes containing only 6–9 frames spaced ~14 s apart, which is out of distribution for 4RROW’s temporal RoPE trained on ~16 s clips. † Non-OOD result by doing inference on 48 frames while evaluating on the original 9 frames.</p>
     <details class="table-details">
       <summary>Table 2 · Combined reconstruction and recognition on ScanNet++</summary>
       <div class="table-scroll">
         <table id="table-scannet">
-          <caption>Combined Reconstruction and Recognition on static ScanNet++ scenes. 4RROW achieves especially strong performances for 3D mIoU on both the validation and IGGT evaluation split which measures the joint prediction of geometry and semantics.</caption>
+          <caption>Combined Reconstruction and Recognition on static ScanNet++ scenes. 4RROW achieves especially strong performances for 3D mIoU on both the validation and IGGT evaluation split which measures the joint prediction of geometry and semantics. † Non-OOD result by doing inference on 48 frames while evaluating on the original 9 frames.</caption>
           <thead>
             <tr><th rowspan="2" scope="col">Method</th><th colspan="2" scope="colgroup">Validation, 48 frames</th><th colspan="2" scope="colgroup">9 train scenes (IGGT)</th></tr>
             <tr><th scope="col" data-key="validation-3d" data-chart-label="ScanNet++ validation (full)">3D mIoU, full</th><th scope="col" data-key="validation-2d">2D mIoU</th><th scope="col" data-key="iggt-3d" data-chart-label="9 IGGT train scenes">3D mIoU</th><th scope="col" data-key="iggt-2d">2D mIoU</th></tr>
@@ -389,7 +394,8 @@
             <tr data-kind="baseline" data-label="Feature-3DGS"><th scope="row"><a href="https://arxiv.org/abs/2312.03203" target="_blank" rel="noopener noreferrer">Feature-3DGS</a></th><td data-key="validation-3d">–</td><td data-key="validation-2d">–</td><td data-key="iggt-3d">10.6</td><td data-key="iggt-2d">22.5</td></tr>
             <tr data-kind="baseline" data-label="IGGT"><th scope="row"><a href="https://arxiv.org/abs/2510.22706" target="_blank" rel="noopener noreferrer">IGGT</a></th><td data-key="validation-3d">–</td><td data-key="validation-2d">–</td><td data-key="iggt-3d">20.1</td><td data-key="iggt-2d">31.3</td></tr>
             <tr data-kind="baseline" data-label="Pano3D"><th scope="row"><a href="https://victorbbt.github.io/Pano3D/" target="_blank" rel="noopener noreferrer">Pano3D</a> (Pi3)</th><td data-key="validation-3d">20.6</td><td data-key="validation-2d">54.9</td><td data-key="iggt-3d">29.5</td><td data-key="iggt-2d">52.5</td></tr>
-            <tr data-kind="ours" data-label="4RROW"><th scope="row">4RROW (Ours)</th><td data-key="validation-3d">27.6</td><td data-key="validation-2d">52.6</td><td data-key="iggt-3d">28.7</td><td data-key="iggt-2d">51.4</td></tr>
+            <tr data-kind="ours" data-label="4RROW"><th scope="row">4RROW (Ours)</th><td data-key="validation-3d">31.5</td><td data-key="validation-2d">52.6</td><td data-key="iggt-3d">28.1</td><td data-key="iggt-2d">51.4</td></tr>
+            <tr data-kind="ours-outline" data-label="4RROW†"><th scope="row">4RROW† (Ours)</th><td data-key="validation-3d">–</td><td data-key="validation-2d">–</td><td data-key="iggt-3d">34.8</td><td data-key="iggt-2d">–</td></tr>
           </tbody>
         </table>
       </div>

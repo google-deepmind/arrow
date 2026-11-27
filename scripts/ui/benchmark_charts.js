@@ -20,7 +20,7 @@
  * The HTML tables are the single source of truth. A chart element
  * `[data-chart][data-table="#id"][data-keys="key,key"]` draws one group per
  * key, with one bar per table row that reports a value for that key. Rows
- * carry `data-kind` (ours | baseline | closed) and `data-label`; header and
+ * carry `data-kind` (ours | ours-outline | baseline | closed) and `data-label`; header and
  * data cells carry `data-key`. "–" means "not reported"; any other
  * non-numeric cell is an error. Values are printed exactly as in the table.
  * Bars share one scale per chart and grow in when the chart scrolls into view.
@@ -28,7 +28,7 @@
 
 import {prefersReducedMotion} from './dom_helpers.js';
 
-const ROW_KINDS = ['ours', 'baseline', 'closed'];
+const ROW_KINDS = ['ours', 'ours-outline', 'baseline', 'closed'];
 const NOT_REPORTED = new Set(['–', '—']);
 const SCALE_STEPS = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
 
