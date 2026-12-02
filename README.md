@@ -1,25 +1,14 @@
 # One 4RROW, Every Target: Unified 4D Reconstruction and Recognition
 
+- **Project Website:** [https://google-deepmind.github.io/arrow/](https://google-deepmind.github.io/arrow/)
+- **Paper:** [https://arxiv.org/abs/2612.01686](https://arxiv.org/abs/2612.01686)
+
 Project website for **One 4RROW, Every Target: Unified 4D Reconstruction and
 Recognition** (**4**D **R**econstruction and **R**ecognition of **O**bjects in
 **V**ariable-length **V**ideos).
 
 4RROW is a single feedforward model that jointly performs 4D reconstruction,
 point tracking, and recognition from a single input video of arbitrary length.
-
-## Local preview
-
-Serve the repository root with any static HTTP server:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000/` in a browser. By default, scene media and 3D
-containers are loaded from `https://storage.googleapis.com/arrow-dart-assets/`. To
-override the media asset base URL (for example, when testing against a local
-`media/` directory), pass `?assets=<base_url>` in the query string (e.g.,
-`http://localhost:8000/?assets=.`).
 
 ## Citing this work
 
@@ -30,7 +19,7 @@ override the media asset base URL (for example, when testing against a local
              Sherbondy, Anthony and Barberteguy, Victor and
              Le Moing, Guillaume and Koch, Sebastian and
              Schmid, Cordelia and Sajjadi, Mehdi S. M.},
-  journal = {arXiv},
+  journal = {arXiv preprint arXiv:2612.01686},
   year    = {2026}
 }
 ```
